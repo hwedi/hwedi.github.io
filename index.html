@@ -1,432 +1,694 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohamed Hwedi — Software Engineer</title>
-  <meta name="description" content="Mohamed Hwedi is a software engineer in Libya building full stack platforms, APIs and cloud systems for businesses and international organizations." />
-  <meta name="color-scheme" content="light dark" />
-  <meta property="og:title" content="Mohamed Hwedi — Software Engineer" />
-  <meta property="og:description" content="Full stack platforms, APIs and cloud systems for businesses and international organizations." />
-  <meta property="og:url" content="https://hwedi.tech/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316150f'/%3E%3Crect x='7' y='7' width='4' height='18' fill='%23ff5a1f'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23ff5a1f'/%3E%3Crect x='7' y='14' width='18' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Mohamed Hwedi, software engineer in Libya: web applications and machine-learning services. Projects, skills and contact details, laid out as a component datasheet.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f9f9fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#38383d" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamed Hwedi — Datasheet">
+  <meta property="og:description" content="Software engineer in Libya. Web applications and machine-learning services.">
+  <meta property="og:url" content="https://hwedi.tech/">
+  <meta property="og:image" content="https://hwedi.tech/images/og-datasheet.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='white'/%3E%3Crect x='6' y='3' width='12' height='18' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M10.5 3a1.5 1.5 0 0 0 3 0M2 7h4M2 12h4M2 17h4M18 7h4M18 12h4M18 17h4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E">
 
   <style>
+    /* The page is a PDF-style viewer: grey desk, white sheets.
+       The sheets stay white in dark mode, like paper in a PDF viewer. */
     :root {
-      --bg: #efede6;
-      --panel: #e6e3da;
-      --ink: #16150f;
-      --muted: #59574d;
-      --rule: rgba(22, 21, 15, 0.22);
-      --rule-strong: #16150f;
-      --signal: #b33304;
-      --signal-fill: #ff5a1f;
-      --on-signal: #16150f;
-      --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --desk: #d4d4d7;
+      --bar: #f9f9fa;
+      --bar-ink: #0c0c0d;
+      --bar-soft: #4a4a4f;
+      --bar-line: #b1b1b3;
+      --bar-hover: rgba(12, 12, 13, 0.08);
+
+      --paper: #ffffff;
+      --ink: #000000;
+      --soft: #444444;
+      --rule: #000000;
+      --hair: #b5b5b5;
+      --fill: #e3e3e3;
+      --link: #0645ad;
+
+      --sans: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+      --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #131310;
-        --panel: #1b1b17;
-        --ink: #eceae2;
-        --muted: #a3a195;
-        --rule: rgba(236, 234, 226, 0.2);
-        --rule-strong: #eceae2;
-        --signal: #ff6a33;
+        --desk: #2a2a2e;
+        --bar: #38383d;
+        --bar-ink: #f9f9fa;
+        --bar-soft: #c7c7cc;
+        --bar-line: #0c0c0d;
+        --bar-hover: rgba(249, 249, 250, 0.12);
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html {
+      font-size: 16px;
+      scroll-padding-top: 52px;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--desk);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; }
-    a:focus-visible, .btn:focus-visible {
-      outline: 2px solid var(--signal);
-      outline-offset: 3px;
-    }
-
-    .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+    a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
     .skip {
-      position: absolute; left: 12px; top: -60px;
-      background: var(--ink); color: var(--bg);
-      padding: 10px 14px; font-family: var(--mono); font-size: 13px; z-index: 20;
+      position: absolute; left: 8px; top: -60px; z-index: 10;
+      background: var(--bar); color: var(--bar-ink);
+      padding: 8px 12px; font: 13px var(--ui); border: 1px solid var(--bar-line);
     }
-    .skip:focus { top: 12px; }
+    .skip:focus { top: 8px; }
 
-    /* ---------- shared bits ---------- */
-    .label {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0;
+    /* ---------- viewer bar ---------- */
+    .viewer {
+      position: sticky; top: 0; z-index: 5;
+      background: var(--bar); color: var(--bar-ink);
+      border-bottom: 1px solid var(--bar-line);
+      font: 13px/1.2 var(--ui);
     }
-    .label b { color: var(--signal); font-weight: 500; }
+    .viewer-in {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 8px; height: 40px; padding: 0 8px 0 14px;
+      max-width: 1180px; margin: 0 auto;
+    }
+    .doc { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .count { color: var(--bar-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .count .slash { display: none; }
+    .tools { justify-self: end; display: flex; gap: 2px; }
+    .tool {
+      font: inherit; color: inherit; background: none; cursor: pointer;
+      border: 0; border-radius: 3px; padding: 7px 9px; text-decoration: none; white-space: nowrap;
+    }
+    .tool:hover { background: var(--bar-hover); }
 
-    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    /* ---------- sheets ---------- */
+    .desk { padding: 20px 0 44px; }
 
-    /* ---------- top bar ---------- */
-    .bar {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--bg);
-      border-bottom: 1px solid var(--rule-strong);
-    }
-    .bar-in {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 24px; height: 52px;
-    }
-    .mark {
-      font-family: var(--mono); font-weight: 500; font-size: 14px;
-      text-decoration: none; letter-spacing: 0.04em; white-space: nowrap;
-    }
-    .mark i { font-style: normal; color: var(--signal); }
-    .bar nav { display: flex; gap: 26px; }
-    .bar nav a {
-      font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--muted);
-    }
-    .bar nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
-    .clock { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-
-    /* ---------- hero ---------- */
-    .hero { padding: 88px 0 80px; border-bottom: 1px solid var(--rule-strong); }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 64px; align-items: end;
-    }
-    .hero h1 {
-      font-size: clamp(40px, 6.4vw, 84px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      margin: 22px 0 28px;
-    }
-    .hero h1 em { font-style: normal; color: var(--signal); }
-    .lede { max-width: 52ch; color: var(--muted); font-size: 19px; margin: 0 0 36px; }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block; padding: 13px 20px;
-      font-family: var(--mono); font-size: 14px; font-weight: 500; text-decoration: none;
-      border: 1px solid var(--rule-strong);
-    }
-    .btn.solid { background: var(--signal-fill); color: var(--on-signal); border-color: var(--signal-fill); }
-    .btn.solid:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .btn.line:hover { background: var(--ink); color: var(--bg); }
-
-    .readout { border: 1px solid var(--rule-strong); background: var(--panel); }
-    .readout-head {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 10px 16px; border-bottom: 1px solid var(--rule-strong);
-    }
-    .readout dl { margin: 0; }
-    .readout .r {
-      display: grid; grid-template-columns: 110px 1fr; gap: 12px;
-      padding: 11px 16px; border-bottom: 1px solid var(--rule); font-size: 15px;
-    }
-    .readout .r:last-child { border-bottom: 0; }
-    .readout dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-    .readout dd { margin: 0; }
-    .led {
-      display: inline-block; width: 9px; height: 9px; margin-right: 8px;
-      background: var(--signal-fill); border-radius: 50%;
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.25; } }
-
-    /* ---------- sections ---------- */
-    section.block { padding: 88px 0; border-bottom: 1px solid var(--rule-strong); }
-    .block-head {
-      display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-      gap: 64px; margin-bottom: 48px;
-    }
-    .block-head h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; max-width: 18ch; }
-
-
-    /* work ledger */
-    .ledger { border-top: 1px solid var(--rule-strong); }
-    .entry {
-      display: grid; grid-template-columns: 56px minmax(0, 5fr) minmax(0, 4fr);
-      gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--rule);
-    }
-    .entry .n { font-family: var(--mono); font-size: 13px; color: var(--signal); padding-top: 6px; }
-    .entry h3 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; }
-    .entry p { margin: 0; color: var(--muted); max-width: 56ch; }
-    .entry p a { color: var(--ink); text-underline-offset: 3px; }
-    .tags { list-style: none; margin: 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
-    .tags li {
-      font-family: var(--mono); font-size: 12px; padding: 3px 8px;
-      border: 1px solid var(--rule); color: var(--muted);
-    }
-    .also { margin: 28px 0 0; color: var(--muted); font-size: 15px; }
-    .also span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 12px; }
-
-    /* capabilities */
-    .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule); }
-    .cap { padding: 26px 24px 30px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    .cap h3 { font-size: 20px; margin-bottom: 8px; }
-    .cap p { margin: 0; color: var(--muted); font-size: 15.5px; }
-    .cap .label { margin-bottom: 18px; }
-
-    /* stack */
-    .stack { border-top: 1px solid var(--rule-strong); margin: 0; }
-    .stack .s { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-    .stack dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
-    .stack dd { margin: 0; font-family: var(--mono); font-size: 16px; line-height: 1.9; }
-    .stack dd span:not(:last-child)::after { content: " / "; color: var(--signal); }
-
-    /* about */
-    .about p { margin: 0 0 18px; max-width: 62ch; font-size: 19px; }
-    .about p:last-child { margin-bottom: 0; color: var(--muted); font-size: 17px; }
-
-    /* contact */
-    .contact { background: var(--panel); }
-    .mail {
-      display: inline-block; font-size: clamp(30px, 6.4vw, 84px); font-weight: 600;
-      letter-spacing: -0.035em; line-height: 1.05; text-decoration: none;
-      border-bottom: 4px solid var(--signal-fill); padding-bottom: 6px;
-      overflow-wrap: anywhere;
-    }
-    .mail:hover { color: var(--signal); }
-    .contact-rows { margin: 56px 0 0; border-top: 1px solid var(--rule-strong); }
-    .contact-rows .c { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-    .contact-rows dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-    .contact-rows dd { margin: 0; font-family: var(--mono); font-size: 15px; }
-    .contact-rows a { text-underline-offset: 4px; }
-
-    footer { padding: 28px 0 40px; }
-    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-    /* ---------- small screens ---------- */
-    @media (max-width: 960px) {
-      .hero { padding: 56px 0 56px; }
-      .hero-grid, .block-head { grid-template-columns: 1fr; gap: 28px; }
-      .block-head { margin-bottom: 32px; }
-      section.block { padding: 64px 0; }
-      .entry { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 16px; }
-      .entry .tags { grid-column: 2; padding-top: 14px; }
-      .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      body { font-size: 16px; }
-      .wrap { width: min(1160px, 100% - 32px); }
-      .bar nav { display: none; }
-      .caps { grid-template-columns: 1fr; }
-      .stack .s, .contact-rows .c { grid-template-columns: 1fr; gap: 2px; }
-      .readout .r { grid-template-columns: 96px 1fr; }
-      .lede { font-size: 17px; }
+    .sheet {
+      background: var(--paper); color: var(--ink);
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto 20px;
+      padding: 44px 60px 24px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.24);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .led { animation: none; }
+    /* page 1 masthead */
+    .mast {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      padding-bottom: 10px; border-bottom: 2px solid var(--rule);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.125rem; }
+    .brand svg { width: 28px; height: 28px; }
+    .pn { text-align: right; }
+    .pn strong { display: block; font-size: 1.875rem; line-height: 1; letter-spacing: 0.01em; }
+    .pn small { display: block; font-size: 0.6875rem; margin-top: 6px; }
+
+    /* running header on pages 2+ */
+    .run {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      font-size: 0.75rem; padding-bottom: 5px; border-bottom: 1px solid var(--rule); margin-bottom: 26px;
+    }
+    .run b { font-size: 0.875rem; margin-right: 6px; }
+
+    h1 { font-size: 1.625rem; line-height: 1.2; margin: 18px 0 6px; }
+    h2 { font-size: 1.1875rem; line-height: 1.25; margin: 26px 0 10px; }
+    h3 { font-size: 1rem; line-height: 1.3; margin: 24px 0 6px; }
+    h2 .n, h3 .n { display: inline-block; min-width: 1.9em; }
+    h3 .n { min-width: 2.4em; }
+    .sheet > :first-child + h2, .run + h2 { margin-top: 0; }
+
+    p, li { font-size: 0.9375rem; line-height: 1.5; }
+    p { margin: 0 0 10px; }
+    sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
+
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+
+    ul.bul { list-style: none; padding: 0; margin: 0 0 6px; }
+    ul.bul > li { position: relative; padding-left: 16px; margin: 0 0 6px; }
+    ul.bul > li::before { content: "•"; position: absolute; left: 2px; }
+    ul.bul ul { list-style: none; padding: 0; margin: 4px 0 0; }
+    ul.bul ul li { position: relative; padding-left: 14px; margin: 0 0 3px; }
+    ul.bul ul li::before { content: "–"; position: absolute; left: 0; }
+
+    .meta { font-size: 0.8125rem; color: var(--soft); margin: 0 0 10px; }
+    .meta [lang="ar"] { font-size: 0.875rem; }
+
+    /* tables */
+    .tbl { margin: 18px 0 8px; }
+    .tbl-title { font-weight: 700; font-size: 0.8125rem; text-align: center; margin: 0 0 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    th, td { border: 1px solid var(--rule); padding: 5px 7px; text-align: left; vertical-align: top; }
+    thead th { background: var(--fill); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.02em; text-align: center; vertical-align: middle; }
+    td.c { text-align: center; white-space: nowrap; }
+    td.k { font-weight: 700; white-space: nowrap; }
+    .note { font-size: 0.75rem; line-height: 1.45; margin: 5px 0 0; }
+
+    /* figures */
+    figure { margin: 22px 0 10px; }
+    figure img, figure svg { display: block; width: 100%; height: auto; }
+    .shot { border: 1px solid var(--hair); }
+    figcaption { font-size: 0.8125rem; text-align: center; margin-top: 8px; line-height: 1.4; }
+    .fig svg text { font-family: var(--sans); }
+    .svg-v { display: none; }
+    .pinout { max-width: 400px; margin: 0 auto; }
+
+    .fine { font-size: 0.6875rem; line-height: 1.45; margin: 22px 0 0; padding-top: 6px; border-top: 1px solid var(--hair); }
+
+    /* contents */
+    .toc { list-style: none; padding: 0; margin: 0 0 8px; columns: 2; column-gap: 40px; font-size: 0.875rem; }
+    .toc li { break-inside: avoid; margin: 0 0 6px; font-size: inherit; }
+    .toc li.sub { padding-left: 1.6em; }
+    .toc a { display: flex; align-items: baseline; color: var(--ink); text-decoration: none; }
+    .toc a:hover .t { text-decoration: underline; }
+    .toc .n { min-width: 2.2em; }
+    /* dot leaders, drawn with text so they print as dots */
+    .lead { flex: 1 1 0; min-width: 1.2em; overflow: hidden; white-space: nowrap; margin: 0 0.35em; }
+    .lead::after { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
+
+    /* revision history */
+    .rev-note { font-size: 0.75rem; }
+    .rev-h { display: flex; justify-content: space-between; gap: 12px; font-size: 0.875rem; font-weight: 700; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--hair); }
+    .rev-h span { font-weight: 400; font-size: 0.75rem; }
+    .revlist { list-style: none; padding: 0; margin: 0; }
+    .revlist li { display: flex; align-items: baseline; position: relative; padding-left: 16px; margin: 0 0 5px; font-size: 0.875rem; }
+    .revlist li::before { content: "•"; position: absolute; left: 2px; }
+    .revlist a { color: var(--ink); text-decoration: none; }
+
+    .notice { border: 1px solid var(--rule); padding: 14px 16px 6px; margin-top: 28px; }
+    .notice h2 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 8px; }
+    .notice p { font-size: 0.8125rem; }
+
+    /* page footer */
+    .foot {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 0.6875rem; border-top: 1px solid var(--rule); padding-top: 6px; margin-top: 30px;
+    }
+    .foot a { color: var(--ink); }
+    .foot .pg { font-weight: 700; font-size: 0.8125rem; }
+
+    /* ---------- narrower screens ---------- */
+    @media (max-width: 759px) {
+      .sheet { width: calc(100% - 16px); padding: 28px 22px 18px; margin-bottom: 12px; }
+      .desk { padding-top: 8px; }
+      .cols { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
+      .mast { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .pn { text-align: left; }
+    }
+    @media (max-width: 599px) {
+      .svg-h { display: none; }
+      .svg-v { display: block; max-width: 340px; margin: 0 auto; }
+    }
+    @media (max-width: 479px) {
+      .sheet { width: calc(100% - 12px); padding: 22px 16px 16px; }
+      h1 { font-size: 1.375rem; }
+      .run .doc-id { display: none; }
+      table { font-size: 0.75rem; }
+      th, td { padding: 4px 5px; }
+      .hide-sm { display: none; }
+      .count .word, .tool.opt { display: none; }
+      .count .slash { display: inline; }
+      .viewer-in { padding-left: 10px; }
+      .foot { flex-wrap: wrap; }
+    }
+
+    /* ---------- print: a clean A4 datasheet ---------- */
+    @media print {
+      @page { size: A4; margin: 14mm 14mm 12mm; }
+      html { font-size: 9.5pt; }
+      h1 { margin: 12px 0 2px; }
+      .fig .svg-h { width: 86%; margin: 0 auto; }
+      figure { margin: 14px 0 6px; }
+      .fine { margin-top: 12px; }
+      .foot { margin-top: 18px; }
+      body { background: #fff; }
+      .viewer, .skip { display: none !important; }
+      .desk { padding: 0; }
+      .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+      .sheet:last-child { break-after: auto; }
+      a { color: #000; text-decoration: none; }
+      figure, tr, .notice, .tbl { break-inside: avoid; }
+      .tbl-title, h2, h3 { break-after: avoid; }
+      .svg-h { display: block !important; }
+      .svg-v { display: none !important; }
+      .hide-sm { display: table-cell !important; }
     }
   </style>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
+<body>
+  <a class="skip" href="#p1">Skip to the document</a>
 
-  <header class="bar">
-    <div class="wrap bar-in">
-      <a class="mark" href="#top">HWEDI<i>.</i>TECH</a>
-      <nav aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#stack">Stack</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+  <header class="viewer">
+    <div class="viewer-in">
+      <a class="doc" href="#p1">hwedi.tech</a>
+      <span class="count" aria-hidden="true"><span class="word">Page </span><span id="pg-now">1</span><span class="word"> of </span><span class="slash"> / </span><span id="pg-total">5</span></span>
+      <nav class="tools" aria-label="Document">
+        <a class="tool opt" href="#toc">Contents</a>
+        <a class="tool" href="mailto:contact@hwedi.tech">Email</a>
+        <button class="tool" type="button" id="print">Print / PDF</button>
       </nav>
-      <span class="clock" id="clock" aria-hidden="true">LBY --:--</span>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
+  <main class="desk">
+
+    <!-- =========================== PAGE 1 =========================== -->
+    <section class="sheet" id="p1" aria-label="Page 1">
+      <div class="mast">
+        <a class="brand" href="#p1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 3a1.5 1.5 0 0 0 3 0M2 7h4M2 12h4M2 17h4M18 7h4M18 12h4M18 17h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          hwedi.tech
+        </a>
+        <div class="pn">
+          <strong>HWEDI</strong>
+          <small>HWD-001C – DECEMBER 2021 – REVISED NOVEMBER 2026</small>
+        </div>
+      </div>
+
+      <h1>Mohamed Hwedi — Software Engineer for Web Applications and Machine&#8209;Learning Services</h1>
+
+      <div class="cols">
         <div>
-          <p class="label"><b>&#9632;</b>&nbsp; Software engineering / Full stack / Cloud systems</p>
-          <h1>I build the software that businesses <em>run&nbsp;on.</em></h1>
-          <p class="lede">
-            Scalable platforms, enterprise systems and APIs for businesses and international organizations. Seven-plus years of designing, shipping and keeping them running.
-          </p>
-          <div class="actions">
-            <a class="btn solid" href="#work">See the work</a>
-            <a class="btn line" href="mailto:contact@hwedi.tech">contact@hwedi.tech</a>
-          </div>
+          <h2 id="features"><span class="n">1</span>Features</h2>
+          <ul class="bul">
+            <li>Builds complete web applications
+              <ul>
+                <li>Server, database, interface and deployment</li>
+                <li>Python (FastAPI), JavaScript and TypeScript (Node.js, React, Next.js)</li>
+              </ul>
+            </li>
+            <li>Serves trained machine-learning models
+              <ul>
+                <li>PyTorch and Keras models behind a web API</li>
+                <li>Every result shows its confidence; uncertain results are flagged for a person to check</li>
+              </ul>
+            </li>
+            <li>Arabic (right-to-left) and English interfaces</li>
+            <li>Continuous deployment
+              <ul>
+                <li>GitHub Actions to Azure App Service</li>
+                <li>Docker</li>
+              </ul>
+            </li>
+            <li>PostgreSQL and Firebase</li>
+            <li>Keyboard, screen-reader and dark-mode support</li>
+            <li>Based in Libya, UTC+2</li>
+          </ul>
         </div>
 
-        <aside class="readout" aria-label="At a glance">
-          <div class="readout-head">
-            <p class="label">Profile</p>
-            <p class="label">Rev. 2026</p>
-          </div>
-          <dl>
-            <div class="r"><dt>Name</dt><dd>Mohamed Hwedi</dd></div>
-            <div class="r"><dt>Role</dt><dd>Software engineer</dd></div>
-            <div class="r"><dt>Experience</dt><dd>7+ years</dd></div>
-            <div class="r"><dt>Focus</dt><dd>Full stack, backend, cloud</dd></div>
-            <div class="r"><dt>Base</dt><dd>Libya</dd></div>
-            <div class="r"><dt>Status</dt><dd><span class="led" aria-hidden="true"></span>Available for work</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
+        <div>
+          <h2 id="applications"><span class="n">2</span>Applications</h2>
+          <ul class="bul">
+            <li>Equipment condition monitoring</li>
+            <li>Assessment and reporting tools for schools</li>
+            <li>Company websites</li>
+            <li>Internal tools and dashboards</li>
+            <li>Online stores and support-ticket systems</li>
+          </ul>
 
-    <section class="block" id="work">
-      <div class="wrap">
-        <div class="block-head">
-          <p class="label"><b>01</b> / Work</p>
-          <h2>Built for day&#8209;to&#8209;day operations.</h2>
-        </div>
+          <h2 id="description"><span class="n">3</span>Description</h2>
+          <p>Mohamed Hwedi is a software engineer in Libya. He builds web applications end to end, from the database and the server to the interface people use, and he connects trained machine-learning models to tools that non-specialists can use.</p>
+          <p>Recent work includes Transformer Health Check, built with the STOCHOS data science team, which diagnoses faults in power transformers from dissolved-gas readings; an assessment and reporting tool for a school’s literacy support team; and the Arabic website of Tafani, a Libyan telecom and payments company.</p>
 
-        <div class="ledger">
-          <article class="entry">
-            <span class="n">01</span>
-            <div>
-              <h3>Internal course system</h3>
-              <p>A platform for managing courses and content delivery, with student tracking and internal reporting.</p>
-            </div>
-            <ul class="tags" aria-label="Type"><li>Internal platform</li><li>Reporting</li></ul>
-          </article>
-
-          <article class="entry">
-            <span class="n">02</span>
-            <div>
-              <h3>Digital commerce platform</h3>
-              <p>Product management, payment integration and order tracking in one commerce system.</p>
-            </div>
-            <ul class="tags" aria-label="Type"><li>Commerce</li><li>Payments</li><li>Orders</li></ul>
-          </article>
-
-          <article class="entry">
-            <span class="n">03</span>
-            <div>
-              <h3>Ticketing system</h3>
-              <p>Support and ticket management with workflow automation and reporting tools.</p>
-            </div>
-            <ul class="tags" aria-label="Type"><li>Support</li><li>Workflow automation</li><li>Reporting</li></ul>
-          </article>
-
-          <article class="entry">
-            <span class="n">04</span>
-            <div>
-              <h3>Transformer Health Check</h3>
-              <p>
-                Reads dissolved gas levels (H2, CO, C2H4, C2H2) from a power transformer, diagnoses the fault and estimates its remaining useful life. A decision-support tool from a student capstone project.
-                <a href="https://github.com/hwedi/test">Source on GitHub</a>.
-              </p>
-            </div>
-            <ul class="tags" aria-label="Type"><li>Python</li><li>FastAPI</li><li>Machine learning</li></ul>
-          </article>
-        </div>
-
-        <p class="also"><span>Also built</span>Business dashboards, management portals, internal communication systems.</p>
-      </div>
-    </section>
-
-    <section class="block" id="capabilities">
-      <div class="wrap">
-        <div class="block-head">
-          <p class="label"><b>02</b> / Capabilities</p>
-          <h2>What I can take on.</h2>
-        </div>
-
-        <div class="caps">
-          <div class="cap"><p class="label">A</p><h3>Full stack development</h3><p>Scalable applications, from the interface down to the database.</p></div>
-          <div class="cap"><p class="label">B</p><h3>Frontend engineering</h3><p>Fast, responsive interfaces built on a maintainable component structure.</p></div>
-          <div class="cap"><p class="label">C</p><h3>Backend and APIs</h3><p>Secure services, authentication and databases.</p></div>
-          <div class="cap"><p class="label">D</p><h3>Cloud solutions</h3><p>Hosting, deployment pipelines and performance tuning.</p></div>
-          <div class="cap"><p class="label">E</p><h3>UI and UX</h3><p>Clear interfaces designed around what people are trying to get done.</p></div>
-          <div class="cap"><p class="label">F</p><h3>Internal platforms</h3><p>Communication systems, dashboards, management portals and workflow tools.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="stack">
-      <div class="wrap">
-        <div class="block-head">
-          <p class="label"><b>03</b> / Stack</p>
-          <h2>Tools I reach for.</h2>
-        </div>
-
-        <dl class="stack">
-          <div class="s"><dt>Frontend</dt><dd><span>React</span><span>Next.js</span><span>TypeScript</span></dd></div>
-          <div class="s"><dt>Backend</dt><dd><span>Node.js</span><span>Python</span><span>REST APIs</span><span>Authentication</span></dd></div>
-          <div class="s"><dt>Data</dt><dd><span>PostgreSQL</span><span>Firebase</span></dd></div>
-          <div class="s"><dt>Infrastructure</dt><dd><span>Docker</span><span>Cloud hosting</span><span>Deployment pipelines</span></dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="block about" id="about">
-      <div class="wrap">
-        <div class="block-head" style="margin-bottom:0">
-          <p class="label"><b>04</b> / About</p>
-          <div>
-            <p>I'm a software engineer with more than seven years of experience building scalable applications, cloud systems and digital platforms.</p>
-            <p>My work is full stack, backend systems, APIs, cloud infrastructure and modern frontend architecture, with an emphasis on software that is reliable and easy to maintain.</p>
-            <p>Open to software engineering, enterprise platform, cloud and AI integration work.</p>
+          <div class="tbl">
+            <p class="tbl-title">Device Information<sup>(1)</sup></p>
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Based in</th><th scope="col">Contact</th></tr></thead>
+              <tbody><tr><td>Mohamed Hwedi</td><td>Libya (UTC+2)</td><td><a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a></td></tr></tbody>
+            </table>
+            <p class="note">(1) Other ways to get in touch are listed in <a href="#support">Section 7</a>.</p>
           </div>
         </div>
       </div>
+
+      <figure class="fig">
+        <svg class="svg-h" viewBox="0 0 800 300" role="img" aria-labelledby="f1t f1d">
+          <title id="f1t">Block diagram of Transformer Health Check</title>
+          <desc id="f1d">A CSV of gas readings enters a FastAPI server on Azure App Service. The server validates the file, scales it as in training, and passes it to two models: a GRU fault model in PyTorch, which outputs the fault type and confidence and flags results below 82 percent for review, and a CNN-GRU life model in Keras, which outputs days left with a 95-day range.</desc>
+          <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+          <g fill="#fff" stroke="#000" stroke-width="1.25">
+            <rect x="10" y="112" width="128" height="76"/>
+            <rect x="180" y="24" width="436" height="252" fill="none" stroke-dasharray="5 4"/>
+            <rect x="196" y="118" width="112" height="64"/>
+            <rect x="336" y="118" width="100" height="64"/>
+            <rect x="480" y="54" width="120" height="60"/>
+            <rect x="480" y="186" width="120" height="60"/>
+          </g>
+          <g stroke="#000" stroke-width="1.25" fill="none">
+            <path d="M138 150H192" marker-end="url(#ah1)"/>
+            <path d="M308 150H332" marker-end="url(#ah1)"/>
+            <path d="M436 150H456M456 84V216"/>
+            <path d="M456 84H476" marker-end="url(#ah1)"/>
+            <path d="M456 216H476" marker-end="url(#ah1)"/>
+            <path d="M600 84H648" marker-end="url(#ah1)"/>
+            <path d="M600 216H648" marker-end="url(#ah1)"/>
+          </g>
+          <g font-size="12" fill="#000">
+            <text x="192" y="44">FastAPI server on Azure App Service</text>
+            <g text-anchor="middle">
+              <text x="74" y="140" font-weight="700" font-size="13">Gas readings</text>
+              <text x="74" y="160">420 rows</text>
+              <text x="74" y="178">4 gases, 12 h apart</text>
+              <text x="252" y="144" font-weight="700" font-size="13">Validate</text>
+              <text x="252" y="164">≤ 2 MB, 420 × 4</text>
+              <text x="386" y="144" font-weight="700" font-size="13">Scale</text>
+              <text x="386" y="164">as in training</text>
+              <text x="540" y="80" font-weight="700" font-size="13">Fault model</text>
+              <text x="540" y="99">GRU, PyTorch</text>
+              <text x="540" y="212" font-weight="700" font-size="13">Life model</text>
+              <text x="540" y="231">CNN-GRU, Keras</text>
+            </g>
+            <text x="656" y="78" font-weight="700" font-size="13">Fault type</text>
+            <text x="656" y="96">and confidence</text>
+            <text x="656" y="114">below 82%: review</text>
+            <text x="656" y="210" font-weight="700" font-size="13">Days left</text>
+            <text x="656" y="228">± 95-day range</text>
+          </g>
+        </svg>
+
+        <svg class="svg-v" viewBox="0 0 340 484" role="img" aria-labelledby="f1vt">
+          <title id="f1vt">Block diagram of Transformer Health Check: gas readings, validate, scale, then a fault model and a life model.</title>
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+          <g fill="#fff" stroke="#000" stroke-width="1.25">
+            <rect x="95" y="6" width="150" height="62"/>
+            <rect x="8" y="102" width="324" height="292" fill="none" stroke-dasharray="5 4"/>
+            <rect x="105" y="134" width="130" height="54"/>
+            <rect x="105" y="214" width="130" height="54"/>
+            <rect x="24" y="310" width="128" height="58"/>
+            <rect x="188" y="310" width="128" height="58"/>
+          </g>
+          <g stroke="#000" stroke-width="1.25" fill="none">
+            <path d="M170 68V130" marker-end="url(#ah2)"/>
+            <path d="M170 188V210" marker-end="url(#ah2)"/>
+            <path d="M170 268V284M88 284H252"/>
+            <path d="M88 284V306" marker-end="url(#ah2)"/>
+            <path d="M252 284V306" marker-end="url(#ah2)"/>
+            <path d="M88 368V420" marker-end="url(#ah2)"/>
+            <path d="M252 368V420" marker-end="url(#ah2)"/>
+          </g>
+          <g font-size="12" fill="#000" text-anchor="middle">
+            <text x="170" y="32" font-weight="700" font-size="13">Gas readings</text>
+            <text x="170" y="52">420 rows, 4 gases</text>
+            <text x="20" y="122" text-anchor="start">FastAPI server on Azure</text>
+            <text x="170" y="157" font-weight="700" font-size="13">Validate</text>
+            <text x="170" y="176">≤ 2 MB, 420 × 4</text>
+            <text x="170" y="237" font-weight="700" font-size="13">Scale</text>
+            <text x="170" y="256">as in training</text>
+            <text x="88" y="334" font-weight="700" font-size="13">Fault model</text>
+            <text x="88" y="353">GRU, PyTorch</text>
+            <text x="252" y="334" font-weight="700" font-size="13">Life model</text>
+            <text x="252" y="353">CNN-GRU, Keras</text>
+            <text x="88" y="438" font-weight="700" font-size="13">Fault type</text>
+            <text x="88" y="455">and confidence</text>
+            <text x="88" y="472">below 82%: review</text>
+            <text x="252" y="438" font-weight="700" font-size="13">Days left</text>
+            <text x="252" y="455">± 95-day range</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 1.</b> Typical Application: Transformer Fault Diagnosis (see <a href="#tx">Section 6.1</a>)</figcaption>
+      </figure>
+
+      <p class="fine">An IMPORTANT NOTICE at the end of this datasheet explains what this document is. See <a href="#notice">Important Notice</a>.</p>
+
+      <footer class="foot">
+        <span>Copyright © 2021–2026, Mohamed Hwedi</span>
+        <a href="mailto:contact@hwedi.tech?subject=Datasheet%20feedback">Submit document feedback</a>
+        <span class="pg">1</span>
+      </footer>
     </section>
 
-    <section class="block contact" id="contact">
-      <div class="wrap">
-        <div class="block-head">
-          <p class="label"><b>05</b> / Contact</p>
-          <h2>Have something to build?</h2>
-        </div>
+    <!-- =========================== PAGE 2 =========================== -->
+    <section class="sheet" id="p2" aria-label="Page 2">
+      <div class="run"><span>hwedi.tech</span><span><b>HWEDI</b><span class="doc-id">HWD-001C – NOVEMBER 2026</span></span></div>
 
-        <a class="mail" href="mailto:contact@hwedi.tech">contact@hwedi.tech</a>
+      <h2 id="toc">Table of Contents</h2>
+      <ol class="toc">
+        <li><a href="#features"><span class="n">1</span><span class="t">Features</span><span class="lead"></span><span>1</span></a></li>
+        <li><a href="#applications"><span class="n">2</span><span class="t">Applications</span><span class="lead"></span><span>1</span></a></li>
+        <li><a href="#description"><span class="n">3</span><span class="t">Description</span><span class="lead"></span><span>1</span></a></li>
+        <li><a href="#revisions"><span class="n">4</span><span class="t">Revision History</span><span class="lead"></span><span>2</span></a></li>
+        <li><a href="#pins"><span class="n">5</span><span class="t">Pin Configuration and Functions</span><span class="lead"></span><span>2</span></a></li>
+        <li><a href="#examples"><span class="n">6</span><span class="t">Application Examples</span><span class="lead"></span><span>3</span></a></li>
+        <li class="sub"><a href="#tx"><span class="n">6.1</span><span class="t">Transformer Health Check</span><span class="lead"></span><span>3</span></a></li>
+        <li class="sub"><a href="#literacy"><span class="n">6.2</span><span class="t">Literacy Assessment Tool</span><span class="lead"></span><span>4</span></a></li>
+        <li class="sub"><a href="#tafani"><span class="n">6.3</span><span class="t">Tafani Website</span><span class="lead"></span><span>4</span></a></li>
+        <li class="sub"><a href="#other"><span class="n">6.4</span><span class="t">Other Work</span><span class="lead"></span><span>4</span></a></li>
+        <li><a href="#support"><span class="n">7</span><span class="t">Device and Documentation Support</span><span class="lead"></span><span>5</span></a></li>
+        <li class="sub"><a href="#contact"><span class="n">7.1</span><span class="t">Contact</span><span class="lead"></span><span>5</span></a></li>
+        <li class="sub"><a href="#updates"><span class="n">7.2</span><span class="t">Receiving Notification of Document Updates</span><span class="lead"></span><span>5</span></a></li>
+        <li class="sub"><a href="#trademarks"><span class="n">7.3</span><span class="t">Trademarks</span><span class="lead"></span><span>5</span></a></li>
+        <li><a href="#notice"><span class="n"></span><span class="t">Important Notice</span><span class="lead"></span><span>5</span></a></li>
+      </ol>
 
-        <dl class="contact-rows">
-          <div class="c"><dt>Email</dt><dd><a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a></dd></div>
-          <div class="c"><dt>GitHub</dt><dd><a href="https://github.com/hwedi">github.com/hwedi</a></dd></div>
-          <div class="c"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hwedi">linkedin.com/in/hwedi</a></dd></div>
-          <div class="c"><dt>Location</dt><dd>Libya</dd></div>
-        </dl>
+      <h2 id="revisions"><span class="n">4</span>Revision History</h2>
+      <p class="rev-note">Page numbers for previous revisions may differ from page numbers in the current version.</p>
+
+      <p class="rev-h">Changes from Revision B (November 2026) to Revision C <span>Page</span></p>
+      <ul class="revlist">
+        <li><span>Changed the site to a datasheet layout</span><span class="lead"></span><a href="#p1">1</a></li>
+        <li><span>Added Pin Configuration and Functions</span><span class="lead"></span><a href="#p2">2</a></li>
+        <li><span>Added Application Examples, with screenshots and measured performance</span><span class="lead"></span><a href="#p3">3</a></li>
+        <li><span>Added a print layout</span><span class="lead"></span><a href="#p1">1</a></li>
+      </ul>
+
+      <p class="rev-h">Changes from Revision A (May 2026) to Revision B <span>Page</span></p>
+      <ul class="revlist">
+        <li><span>Changed the dark design to a light one (withdrawn the next day)</span><span class="lead"></span><a href="#p1">1</a></li>
+      </ul>
+
+      <p class="rev-h">Changes from Original (December 2021) to Revision A <span>Page</span></p>
+      <ul class="revlist">
+        <li><span>Changed the four-color-theme page to a single dark page</span><span class="lead"></span><a href="#p1">1</a></li>
+      </ul>
+
+      <h2 id="pins"><span class="n">5</span>Pin Configuration and Functions</h2>
+
+      <figure class="fig">
+        <svg class="pinout" viewBox="0 0 360 316" role="img" aria-labelledby="pin-t pin-d">
+          <title id="pin-t">Pin diagram, 14-pin package, top view</title>
+          <desc id="pin-d">A 14-pin package marked HWEDI. Left side, pins 1 to 7: HTML, CSS, JS, TS, PY, SQL, GND. Right side, pins 14 down to 8: VCC, API, ML, RTL, CI, CLD, GIT.</desc>
+          <g fill="#fff" stroke="#000" stroke-width="1.25">
+            <rect x="88" y="45" width="22" height="10"/><rect x="88" y="81" width="22" height="10"/><rect x="88" y="117" width="22" height="10"/><rect x="88" y="153" width="22" height="10"/><rect x="88" y="189" width="22" height="10"/><rect x="88" y="225" width="22" height="10"/><rect x="88" y="261" width="22" height="10"/>
+            <rect x="250" y="45" width="22" height="10"/><rect x="250" y="81" width="22" height="10"/><rect x="250" y="117" width="22" height="10"/><rect x="250" y="153" width="22" height="10"/><rect x="250" y="189" width="22" height="10"/><rect x="250" y="225" width="22" height="10"/><rect x="250" y="261" width="22" height="10"/>
+            <rect x="110" y="24" width="140" height="268" stroke-width="1.5"/>
+          </g>
+          <path d="M166 24A14 14 0 0 0 194 24" fill="none" stroke="#000" stroke-width="1.5"/>
+          <circle cx="132" cy="38" r="3.5" fill="#000"/>
+          <g font-size="12" fill="#000">
+            <g text-anchor="start">
+              <text x="118" y="54.5">1</text><text x="118" y="90.5">2</text><text x="118" y="126.5">3</text><text x="118" y="162.5">4</text><text x="118" y="198.5">5</text><text x="118" y="234.5">6</text><text x="118" y="270.5">7</text>
+            </g>
+            <g text-anchor="end">
+              <text x="242" y="54.5">14</text><text x="242" y="90.5">13</text><text x="242" y="126.5">12</text><text x="242" y="162.5">11</text><text x="242" y="198.5">10</text><text x="242" y="234.5">9</text><text x="242" y="270.5">8</text>
+            </g>
+            <g font-size="13" font-weight="700" text-anchor="end">
+              <text x="80" y="54.5">HTML</text><text x="80" y="90.5">CSS</text><text x="80" y="126.5">JS</text><text x="80" y="162.5">TS</text><text x="80" y="198.5">PY</text><text x="80" y="234.5">SQL</text><text x="80" y="270.5">GND</text>
+            </g>
+            <g font-size="13" font-weight="700" text-anchor="start">
+              <text x="280" y="54.5">VCC</text><text x="280" y="90.5">API</text><text x="280" y="126.5">ML</text><text x="280" y="162.5">RTL</text><text x="280" y="198.5">CI</text><text x="280" y="234.5">CLD</text><text x="280" y="270.5">GIT</text>
+            </g>
+            <text x="180" y="158" transform="rotate(-90 180 158)" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="700" letter-spacing="6" fill="#9a9a9a">HWEDI</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 2.</b> 14-Pin Package, Top View (Not to Scale)</figcaption>
+      </figure>
+
+      <div class="tbl">
+        <p class="tbl-title">Table 1. Pin Functions</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">No.</th><th scope="col">Type<sup>(1)</sup></th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="k">API</td><td class="c">13</td><td class="c">I/O</td><td>REST APIs and validated file uploads, in FastAPI or Node.js.</td></tr>
+            <tr><td class="k">CI</td><td class="c">10</td><td class="c">O</td><td>Deploys on every push, with GitHub Actions.</td></tr>
+            <tr><td class="k">CLD</td><td class="c">9</td><td class="c">O</td><td>Hosting on Azure App Service. Docker.</td></tr>
+            <tr><td class="k">CSS</td><td class="c">2</td><td class="c">I/O</td><td>Layout and themes, including dark mode and right-to-left pages.</td></tr>
+            <tr><td class="k">GIT</td><td class="c">8</td><td class="c">I/O</td><td>Version control. Public work at <a href="https://github.com/hwedi">github.com/hwedi</a>.</td></tr>
+            <tr><td class="k">GND</td><td class="c">7</td><td class="c">P</td><td>Reference. Libya, UTC+2.</td></tr>
+            <tr><td class="k">HTML</td><td class="c">1</td><td class="c">I/O</td><td>Semantic markup that works with a keyboard and a screen reader.</td></tr>
+            <tr><td class="k">JS</td><td class="c">3</td><td class="c">I/O</td><td>JavaScript in the browser and in Node.js. React and Next.js.</td></tr>
+            <tr><td class="k">ML</td><td class="c">12</td><td class="c">I</td><td>Takes trained PyTorch and Keras models and serves them in a web app.</td></tr>
+            <tr><td class="k">PY</td><td class="c">5</td><td class="c">I/O</td><td>Python. FastAPI servers and data preparation.</td></tr>
+            <tr><td class="k">RTL</td><td class="c">11</td><td class="c">I/O</td><td>Arabic, right-to-left interfaces.</td></tr>
+            <tr><td class="k">SQL</td><td class="c">6</td><td class="c">I/O</td><td>PostgreSQL. Firebase where a document store fits better.</td></tr>
+            <tr><td class="k">TS</td><td class="c">4</td><td class="c">I/O</td><td>TypeScript.</td></tr>
+            <tr><td class="k">VCC</td><td class="c">14</td><td class="c">P</td><td>Supply. Open to new work: <a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a>.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">(1) I = input, O = output, P = power.</p>
       </div>
+
+      <footer class="foot">
+        <span>Copyright © 2021–2026, Mohamed Hwedi</span>
+        <a href="mailto:contact@hwedi.tech?subject=Datasheet%20feedback">Submit document feedback</a>
+        <span class="pg">2</span>
+      </footer>
+    </section>
+
+    <!-- =========================== PAGE 3 =========================== -->
+    <section class="sheet" id="p3" aria-label="Page 3">
+      <div class="run"><span>hwedi.tech</span><span><b>HWEDI</b><span class="doc-id">HWD-001C – NOVEMBER 2026</span></span></div>
+
+      <h2 id="examples"><span class="n">6</span>Application Examples</h2>
+      <p>Selected projects, newest first.</p>
+
+      <h3 id="tx"><span class="n">6.1</span>Transformer Health Check</h3>
+      <p class="meta">2026 · Built with <a href="https://stochos.dev">STOCHOS</a>, a six-person data science team at Samsung Innovation Campus, Libya · Live at <a href="https://transformer.stochos.dev">transformer.stochos.dev</a></p>
+      <p>A web app for power-transformer maintenance. An engineer uploads 420 readings of four gases dissolved in the transformer oil (H<sub>2</sub>, CO, C<sub>2</sub>H<sub>4</sub> and C<sub>2</sub>H<sub>2</sub>), one every 12 hours. One model names the most likely fault and how sure it is. The other estimates how many days of service are left, with a range. When the first model is less than 82% sure, the result is flagged for a person to check.</p>
+
+      <ul class="bul">
+        <li>The server opens its port at once and loads both models in the background, so the host does not stop it during the one-to-two-minute model load.</li>
+        <li>Every upload is checked before a model runs: size (2 MB at most), columns and row count. A problem comes back as one plain sentence the page can show.</li>
+        <li>Example files are served only from a fixed list of names, so no other file on the server can be requested.</li>
+        <li>Opened without the server, the page runs a demo on simulated data, which makes design changes safe to preview.</li>
+      </ul>
+
+      <div class="tbl">
+        <p class="tbl-title">Table 2. Measured Performance</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Test conditions</th><th scope="col" class="hide-sm">Min</th><th scope="col">Typ</th><th scope="col" class="hide-sm">Max</th><th scope="col">Unit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fault diagnosis accuracy</td><td>4 fault classes</td><td class="c hide-sm">—</td><td class="c">95</td><td class="c hide-sm">—</td><td class="c">%</td></tr>
+            <tr><td>Results flagged for review</td><td>Confidence &lt; 82%</td><td class="c hide-sm">—</td><td class="c">45</td><td class="c hide-sm">—</td><td class="c">of 900</td></tr>
+            <tr><td>Remaining-life error, mean absolute</td><td></td><td class="c hide-sm">—</td><td class="c">40.3</td><td class="c hide-sm">—</td><td class="c">days</td></tr>
+            <tr><td>Remaining-life error, root mean square</td><td></td><td class="c hide-sm">—</td><td class="c">58.0</td><td class="c hide-sm">—</td><td class="c">days</td></tr>
+            <tr><td>Estimates within ±95 days</td><td></td><td class="c hide-sm">—</td><td class="c">89</td><td class="c hide-sm">—</td><td class="c">%</td></tr>
+            <tr><td>R² (remaining life)</td><td></td><td class="c hide-sm">—</td><td class="c">0.76</td><td class="c hide-sm">—</td><td class="c">—</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Measured on 900 transformers that were not used in training, as shown on the app’s Performance page. The weakest fault class is low-temperature overheating: when the model names it, it is right about 3 times in 4. Remaining-life estimates are less precise when a long life remains.</p>
+      </div>
+
+      <figure>
+        <img class="shot" src="images/transformer-health-check.jpg" width="1520" height="1358" decoding="async"
+             alt="Transformer Health Check with an example file loaded. Condition: partial discharge, 83.9% sure. Remaining life: 426 days, likely 331 to 521. Below, four charts of hydrogen, carbon monoxide, ethylene and acetylene rising over about 210 days. A Demo mode notice is at the top.">
+        <figcaption><b>Figure 3.</b> Analyse View With an Example File (Demo Mode, Simulated Results)</figcaption>
+      </figure>
+
+      <footer class="foot">
+        <span>Copyright © 2021–2026, Mohamed Hwedi</span>
+        <a href="mailto:contact@hwedi.tech?subject=Datasheet%20feedback">Submit document feedback</a>
+        <span class="pg">3</span>
+      </footer>
+    </section>
+
+    <!-- =========================== PAGE 4 =========================== -->
+    <section class="sheet" id="p4" aria-label="Page 4">
+      <div class="run"><span>hwedi.tech</span><span><b>HWEDI</b><span class="doc-id">HWD-001C – NOVEMBER 2026</span></span></div>
+
+      <h3 id="literacy"><span class="n">6.2</span>Literacy Assessment Tool</h3>
+      <p class="meta">2026 · For a school’s literacy support team · Private: it holds student records</p>
+      <p>Teachers keep one record per student moving up a grade: MAP reading and language-usage scores, CEFR level, instructional reading level, fluency in words per minute, a MAZE comprehension score, and ratings for main idea, inference, vocabulary and writing. They choose a support level (monitoring, strategic or intensive) and print a signed report for the student’s file. It is a single HTML page with no server; records stay in the teacher’s browser.</p>
+
+      <h3 id="tafani"><span class="n">6.3</span>Tafani Website</h3>
+      <p class="meta">2023 · Tafani Telecommunications &amp; Technology, Libya (<span lang="ar" dir="rtl">شركة التفاني للإتصالات والتقنية</span>) · Arabic, right to left</p>
+      <p>Website for a Libyan company that sells e-vouchers, e-payment services and IT solutions. Pages: home, about, jobs with an application form, and support with the list of branches. Written in Arabic and laid out right to left, set in the Somar typeface, with a map to the head office.</p>
+
+      <figure>
+        <img class="shot" src="images/tafani-website.jpg" width="1520" height="894" decoding="async"
+             alt="Tafani website home page in Arabic: a white navigation bar with the Tafani logo, the headline ‘easy payment methods, quality communication’ in Arabic, two buttons, and a tablet and phone mock-up on a purple, pink and orange gradient.">
+        <figcaption><b>Figure 4.</b> Tafani Website, Home Page</figcaption>
+      </figure>
+
+      <h3 id="other"><span class="n">6.4</span>Other Work</h3>
+      <p>Not public, so described only: an internal course system (course content, student tracking and reports), an online store (products, payments and order tracking), a support-ticket system with workflow automation, and business dashboards and management portals.</p>
+
+      <footer class="foot">
+        <span>Copyright © 2021–2026, Mohamed Hwedi</span>
+        <a href="mailto:contact@hwedi.tech?subject=Datasheet%20feedback">Submit document feedback</a>
+        <span class="pg">4</span>
+      </footer>
+    </section>
+
+    <!-- =========================== PAGE 5 =========================== -->
+    <section class="sheet" id="p5" aria-label="Page 5">
+      <div class="run"><span>hwedi.tech</span><span><b>HWEDI</b><span class="doc-id">HWD-001C – NOVEMBER 2026</span></span></div>
+
+      <h2 id="support"><span class="n">7</span>Device and Documentation Support</h2>
+
+      <h3 id="contact"><span class="n">7.1</span>Contact</h3>
+      <div class="tbl">
+        <p class="tbl-title">Table 3. Contact</p>
+        <table>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Address</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Email</td><td><a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a></td></tr>
+            <tr><td class="k">GitHub</td><td><a href="https://github.com/hwedi">github.com/hwedi</a></td></tr>
+            <tr><td class="k">LinkedIn</td><td><a href="https://www.linkedin.com/in/hwedi">linkedin.com/in/hwedi</a></td></tr>
+            <tr><td class="k">Location</td><td>Libya, UTC+2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="updates"><span class="n">7.2</span>Receiving Notification of Document Updates</h3>
+      <p>This page is kept in a public repository. To be told when it changes, open <a href="https://github.com/hwedi/hwedi.github.io">hwedi/hwedi.github.io</a> on GitHub and click Watch.</p>
+
+      <h3 id="trademarks"><span class="n">7.3</span>Trademarks</h3>
+      <p>All trademarks are the property of their respective owners.</p>
+
+      <div class="notice" id="notice">
+        <h2>Important Notice</h2>
+        <p>This is a personal website laid out like an electronic component datasheet. Mohamed Hwedi is a person, not a part, and is not available in tape and reel.</p>
+        <p>The figures are screenshots of real applications. Figure 3 uses the app’s built-in demo mode, so the results in it are simulated. Projects marked private are described but not linked.</p>
+        <p>Information is current as of November 2026.</p>
+      </div>
+
+      <footer class="foot">
+        <span>Copyright © 2021–2026, Mohamed Hwedi</span>
+        <a href="mailto:contact@hwedi.tech?subject=Datasheet%20feedback">Submit document feedback</a>
+        <span class="pg">5</span>
+      </footer>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <p class="label">&copy; 2026 Mohamed Hwedi</p>
-      <p class="label">hwedi.tech</p>
-    </div>
-  </footer>
-
   <script>
     (function () {
-      var el = document.getElementById('clock');
-      if (!el || !window.Intl) return;
-      function tick() {
-        try {
-          el.textContent = 'LBY ' + new Intl.DateTimeFormat('en-GB', {
-            hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Tripoli'
-          }).format(new Date());
-        } catch (e) { el.hidden = true; }
+      var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet'));
+      var now = document.getElementById('pg-now');
+      var total = document.getElementById('pg-total');
+      if (total) total.textContent = sheets.length;
+
+      function update() {
+        var line = window.innerHeight * 0.35, current = 1;
+        for (var i = 0; i < sheets.length; i++) {
+          if (sheets[i].getBoundingClientRect().top <= line) current = i + 1;
+        }
+        if (now) now.textContent = current;
       }
-      tick();
-      setInterval(tick, 15000);
+
+      var waiting = false;
+      window.addEventListener('scroll', function () {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(function () { waiting = false; update(); });
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      var print = document.getElementById('print');
+      if (print) print.addEventListener('click', function () { window.print(); });
     })();
   </script>
 </body>
