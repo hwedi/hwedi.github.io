@@ -3,70 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mohamed Hwedi</title>
-  <meta name="description" content="Mohamed Hwedi, software and AI engineer in Tripoli, Libya. Internal tools for schools and businesses.">
+  <title>Mohamed Hwedi, software and AI engineer</title>
+  <meta name="description" content="Mohamed Hwedi, software and AI engineer in Tripoli, Libya. Internal tools, web applications and machine learning services.">
   <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hwedi.tech/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3Emh%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mohamed Hwedi">
-  <meta property="og:description" content="Software and AI engineer in Tripoli. Internal tools for schools and businesses.">
+  <meta property="og:description" content="Software and AI engineer in Tripoli. Internal tools, web applications and machine learning services.">
   <meta property="og:url" content="https://hwedi.tech/">
   <meta property="og:image" content="https://hwedi.tech/images/og-hwedi.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-    :root { --bg: #fff; --ink: #161616; --soft: #5c5c5c; --rule: #ddd; --link: #0b45c4; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #141414; --ink: #e9e9e9; --soft: #a3a3a3; --rule: #333; --link: #8fb4ff; } }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Public Sans", system-ui, sans-serif; }
-    .page { max-width: 40rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
-    a { color: var(--link); text-underline-offset: 2px; }
-    h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 .25rem; }
-    h2 { font-size: 1rem; margin: 3.5rem 0 1.25rem; padding-bottom: .4rem; border-bottom: 2px solid var(--ink); }
-    h3 { font-size: 1.0625rem; margin: 2rem 0 .25rem; }
-    p { margin: 0 0 .85rem; }
-    .soft { color: var(--soft); font-size: .9375rem; }
-    .links a { margin-right: 1.1rem; }
-    img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); margin: 1rem 0 .4rem; }
-    footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+    @font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+    :root { --bg: #fcfcfb; --ink: #15181b; --soft: #59626a; --rule: #e0e3e5; --accent: #0b6355; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101214; --ink: #e6e8ea; --soft: #98a1a9; --rule: #272b30; --accent: #66cdb8; }
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 "Plex Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+    .page { max-width: 58rem; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+    h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+    ul { list-style: none; padding: 0; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    header { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; padding-bottom: 3rem; }
+    h1 { font-size: 2rem; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+    .role { color: var(--soft); margin-top: .35rem; }
+    .contact { font: .8125rem/2 "Plex Mono", ui-monospace, monospace; text-align: right; }
+    .intro { grid-column: 1 / -1; max-width: 37rem; font-size: 1.25rem; line-height: 1.55; }
+
+    section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); }
+    main section:first-child { border-top: 2px solid var(--ink); }
+    h2 { font-size: .9375rem; font-weight: 600; line-height: 1.75; }
+    h3 { font-size: 1.0625rem; font-weight: 600; }
+    article + article { margin-top: 2rem; }
+    article p { margin-top: .3rem; }
+    .title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .year, .stack, .link, figcaption { font-family: "Plex Mono", ui-monospace, monospace; font-size: .8125rem; }
+    .year, .stack, figcaption { color: var(--soft); }
+    article .stack, article .link { margin-top: .5rem; }
+    .link + .stack, .stack + .link { margin-top: .15rem; }
+
+    .projects article + article { margin-top: 3rem; }
+    .brief + .brief, article + .brief { margin-top: 1.25rem; }
+    .results { list-style: disc; padding-left: 1.1rem; margin-top: .5rem; }
+    .results li { margin-top: .15rem; }
+    figure { margin-top: 1rem; max-width: 32rem; }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+    .crop { aspect-ratio: 1200 / 700; object-fit: cover; object-position: top; }
+    figcaption { margin-top: .5rem; }
+
+    dl { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1rem; }
+    dt { color: var(--soft); }
+
+    footer { border-top: 1px solid var(--rule); padding-top: 1.5rem; color: var(--soft); font-size: .875rem; }
+
+    @media (max-width: 40rem) {
+      .page { padding: 2.5rem 1.25rem 2.5rem; }
+      header { grid-template-columns: 1fr; gap: 1.25rem; padding-bottom: 2.25rem; }
+      h1 { font-size: 1.75rem; }
+      .contact { text-align: left; }
+      .intro { font-size: 1.125rem; }
+      section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2rem 0 2.25rem; }
+      h2 { font-size: 1.25rem; line-height: 1.4; }
+      dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      dd { margin-bottom: .75rem; }
+    }
+
+    @media print {
+      :root { --bg: #fff; --ink: #000; --soft: #444; --rule: #ccc; --accent: #000; }
+      html { font-size: 12.5px; }
+      .page { max-width: none; padding: 0; }
+      header { grid-template-columns: 1fr auto; gap: .75rem 2rem; padding-bottom: 1rem; }
+      .contact { text-align: right; }
+      .intro { font-size: 1rem; max-width: none; }
+      section { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: .9rem 0; }
+      article + article, .brief + .brief, article + .brief, .projects article + article { margin-top: .7rem; }
+      article { break-inside: avoid; }
+      figure, footer { display: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="page">
-    <h1>Mohamed Hwedi</h1>
-    <p>I’m a software and AI engineer in Tripoli. A lot of what I build is internal software: the tools staff use every day and the public never sees.</p>
-    <p class="links"><a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a> <a href="https://github.com/hwedi">GitHub</a> <a href="https://www.linkedin.com/in/hwedi">LinkedIn</a></p>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Mohamed Hwedi</h1>
+        <p class="role">Software and AI engineer in Tripoli, Libya</p>
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:contact@hwedi.tech">contact@hwedi.tech</a></li>
+        <li><a href="https://github.com/hwedi">github.com/hwedi</a></li>
+        <li><a href="https://www.linkedin.com/in/hwedi">linkedin.com/in/hwedi</a></li>
+      </ul>
+      <p class="intro">I build internal software and web applications end to end: database, API, interface and deployment. Much of it is used by staff every day and never seen by the public.</p>
+    </header>
 
-    <h2>Internal tools</h2>
+    <main>
+      <section aria-labelledby="internal">
+        <h2 id="internal">Internal tools</h2>
+        <div>
+          <article>
+            <div class="title"><h3>Literacy assessment and reporting</h3><span class="year">2026</span></div>
+            <p>A single-page app for a school’s support team: structured student records, generated summaries and print-ready reports. No server, so saved records stay in the browser.</p>
+            <p class="stack">HTML, CSS, JavaScript, localStorage, print stylesheets</p>
+          </article>
+          <article class="brief">
+            <h3>Course management system</h3>
+            <p>Course content, student tracking and internal reports.</p>
+          </article>
+          <article class="brief">
+            <h3>Support ticketing</h3>
+            <p>Ticket handling with automated workflows and reporting.</p>
+          </article>
+          <article class="brief">
+            <h3>Dashboards and staff communication</h3>
+            <p>Business dashboards, management portals and internal communication systems.</p>
+          </article>
+        </div>
+      </section>
 
-    <h3>Literacy assessment tool</h3>
-    <p class="soft">For a school’s literacy support team, 2026</p>
-    <p>Teachers keep a record for each student moving up a grade: MAP scores, CEFR level, reading fluency, comprehension, and notes on main idea, inference, vocabulary and writing. They pick a support level and print a signed report for the student’s file.</p>
-    <p>It is a single HTML page with no server, so records stay in the teacher’s browser. It holds student data, so I don’t link to it or show it here.</p>
+      <section class="projects" aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <div>
+          <article>
+            <div class="title"><h3>Transformer Health Check</h3><span class="year">2026</span></div>
+            <p>Fault diagnosis and remaining-life estimates for power transformers, from dissolved gas readings. Built with the STOCHOS team at Samsung Innovation Campus.</p>
+            <ul class="results">
+              <li>95% of diagnoses right on 900 transformers the models had not seen</li>
+              <li>Remaining-life estimate off by 40 days on average</li>
+              <li>Unsure results flagged for an engineer</li>
+            </ul>
+            <p class="stack">Python, FastAPI, PyTorch, Keras, Azure App Service, GitHub Actions</p>
+            <p class="link"><a href="https://transformer.stochos.dev">transformer.stochos.dev</a></p>
+            <figure>
+              <img class="crop" src="images/transformer-health-check.jpg" width="1200" height="1302" loading="lazy" alt="Result screen showing a partial discharge diagnosis at 83.9% confidence and an estimate of 426 days of remaining life.">
+              <figcaption>Demo mode, with simulated results.</figcaption>
+            </figure>
+          </article>
+          <article>
+            <div class="title"><h3>STOCHOS</h3><span class="year">2026</span></div>
+            <p>The website for our six-person data science team: who we are, how we work and what we have built.</p>
+            <p class="stack">HTML, CSS, JavaScript</p>
+            <p class="link"><a href="https://stochos.dev">stochos.dev</a></p>
+            <figure>
+              <img src="images/stochos.jpg" width="1200" height="545" loading="lazy" alt="STOCHOS home page with the headline “Six data scientists. One team.” beside a chart of gas readings over time.">
+            </figure>
+          </article>
+          <article>
+            <div class="title"><h3>Tafani Telecommunications &amp; Technology</h3><span class="year">2023</span></div>
+            <p>Company website in Arabic with a right-to-left layout, including a job application form and a map of the head office.</p>
+            <p class="stack">HTML, CSS, JavaScript, Google Maps</p>
+          </article>
+        </div>
+      </section>
 
-    <h3>Course system</h3>
-    <p>Course content, student tracking and internal reports.</p>
+      <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <dl>
+          <dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd>
+          <dt>Web</dt><dd>FastAPI, Node.js, React, Next.js, HTML, CSS</dd>
+          <dt>Data and ML</dt><dd>PyTorch, Keras, PostgreSQL, Firebase</dd>
+          <dt>Delivery</dt><dd>Docker, GitHub Actions, Azure App Service</dd>
+        </dl>
+      </section>
+    </main>
 
-    <h3>Support tickets</h3>
-    <p>Ticket handling with automated workflows and reporting.</p>
-
-    <h3>Dashboards and staff communication</h3>
-    <p>Business dashboards, management portals and internal communication systems.</p>
-
-    <h2>Other work</h2>
-
-    <h3><a href="https://transformer.stochos.dev">Transformer Health Check</a></h3>
-    <p class="soft">With the STOCHOS team, Samsung Innovation Campus, 2026</p>
-    <p>Upload a power transformer’s gas readings and it names the likely fault and estimates the days of service left. Unsure answers are flagged for an engineer. On 900 transformers the models had not seen, 95% of fault diagnoses were right.</p>
-    <img src="images/transformer-health-check.jpg" width="1200" height="1302" alt="Transformer Health Check showing a partial discharge diagnosis, 426 days of remaining life and four gas charts.">
-    <p class="soft">Demo mode, with simulated results.</p>
-
-    <h3><a href="https://stochos.dev">STOCHOS</a></h3>
-    <p>The website for our six-person data science team: who we are, how we work and what we have built. Plain HTML, CSS and JavaScript.</p>
-
-    <h3>Tafani</h3>
-    <p class="soft">Tafani Telecommunications &amp; Technology, 2023</p>
-    <p>A company website in Arabic, laid out right to left.</p>
-
-    <footer class="soft">Have an internal process that still runs on spreadsheets and paper? <a href="mailto:contact@hwedi.tech">Email me</a>.</footer>
-  </main>
+    <footer>© 2026 Mohamed Hwedi</footer>
+  </div>
 </body>
 </html>
